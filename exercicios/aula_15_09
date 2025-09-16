@@ -1,0 +1,43 @@
+int sensorPresenca = 10;
+int sensorAgua = A2;
+int bombaAbastecimento = 33;
+int chuveiro = 30;
+bool animal = false;
+
+
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(sensorPresenca, INPUT);
+  pinMode(sensorAgua, INPUT);
+  pinMode(chuveiro, OUTPUT);
+  pinMode(bombaAbastecimento, OUTPUT);
+}
+
+void loop() {
+  int sensorPresencaValue = digitalRead(sensorPresenca);
+  int sensorAguaValue = digitalRead(sensorAgua);
+  Serial.print("Valor do sensor de presença: " + String(sensorPresencaValue));
+  Serial.print(" - Valor do sensor de água: " + String(sensorAguaValue));
+  Serial.println(" - Tem animal? " + String(animal));
+  if (sensorPresencaValue == 1){
+    animal = true;
+  } else {
+    animal= false;
+  }
+  if ((sensorPresencaValue == 1) && (sensorAguaValue > 0)){
+    digitalWrite(chuveiro, HIGH);
+    Serial.println("Ligando chuveiro");
+  } else {
+    digitalWrite(chuveiro, LOW);
+    Serial.println("Desligando chuveiro");
+  }
+  if ((sensorAguaValue >= 0) && (sensorAguaValue <= 100)){
+    digitalWrite(bombaAbastecimento, HIGH);
+    Serial.println("Ligando abastecimento");
+  } else {
+    digitalWrite(bombaAbastecimento, LOW);    
+    Serial.println("Desligando abastecimento");
+  }
+  delay(1000);
+}
